@@ -17,8 +17,21 @@ for(let i=0; i<36; i++){
 const tiles = document.querySelectorAll(".tile");
 //add an event listener to each tile that changes the background color *target
 tiles.forEach((tile) => {
-    tile.addEventListener("mouseenter", (e) => {
-        e.target.style.cssText = "background-color: black; border-style: solid; border-width: 1px; border-color: #000000; flex: 1;";
+    //only if not already entered then change background on mouseenter
+    let entered = false;
+    let counter = 0;
+    if (entered === false) {
+        tile.addEventListener("mouseenter", (e) => {
+            entered = true;
+            counter++;
+            e.target.style.cssText = "background-color: white; border-style: solid; border-width: 1px; border-color: black; flex: 1;";
+            e.target.textContent = counter;
+        });
+    }
+    //on mouseexit set entered to be false
+    tile.addEventListener("mouseleave", (e) => {
+        entered = false;
     });
+    
 });
 
